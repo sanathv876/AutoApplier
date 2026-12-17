@@ -13,15 +13,14 @@ A [Claude Code](https://claude.com/claude-code) skill that applies to internship
 - Claude Code with these connected:
   - **Google Sheets** (to read the rows and write back Status and Notes)
   - **Claude in Chrome** (to fill in the applications)
-- A Google Sheet with a tab named **Internships** and these columns:
+- A Google Sheet with one job per row and a header row at the top. Your sheet can use any layout. The skill finds what it needs by its headers:
+  - the company and the role
+  - the link to the job's application page on the company's website
+  - a status (it reads "Not applied" and writes "Applied" or "Ignored")
+  - notes
+  - optionally, whether the job needs an advanced degree
 
-  | A | B | C | D | E | F | G | H | I | J | K |
-  |---|---|---|---|---|---|---|---|---|---|---|
-  | Company | Role | Category | Location | Apply Link | Age | FAANG+ | Adv. Degree | *(not used)* | Status | Notes |
-
-  Apply Link (E) is the job's application page on the company's website.
-
-  Status (J) should be a dropdown with these values: Not applied, Applied, Answered, Ignored, Interview, Offer, Accepted, Declined, Rejected.
+  If your headers aren't obvious, list them in `answers.md`. The skill ignores any other information in the sheet.
 
 ## Install
 
@@ -34,7 +33,7 @@ A [Claude Code](https://claude.com/claude-code) skill that applies to internship
    cp ~/.claude/skills/ia/answers.example.md ~/.claude/skills/ia/answers.md
    ```
 3. Fill in `answers.md`:
-   - your spreadsheet ID and the tab's numeric sheetId (the `gid=` number in the sheet's URL)
+   - your spreadsheet ID, the tab's name and numeric sheetId (the `gid=` number in the sheet's URL), and your header names if the skill can't match them on its own
    - the path to your resume PDF, and the folder your transcript is in
    - your answers to common application questions, plus any eligibility notes
 
@@ -47,7 +46,7 @@ Run `/ia <rows>` in Claude Code. Rows can be one number (`42`), a range (`40-45`
 For each row, the skill:
 
 1. **Skips the row** if its Status isn't "Not applied", if it's marked Duplicate or Inactive, or if the posting needs an advanced degree (it asks you first).
-2. **Opens the company's application link** (column E). If the site shows you've already applied, it doesn't apply again. A row with no link is skipped.
+2. **Opens the job's application link** on the company's website. If the site shows you've already applied, it doesn't apply again. A row with no link is skipped.
 3. **Checks the posting.** A closed posting is marked `Inactive` in Notes. One you aren't eligible for is set to `Ignored`, with the reason.
 4. **Applies.** It fills in the form from your resume and `answers.md`, uploads your resume, checks for errors, and submits.
 5. **Records the result.** Only after the submission is confirmed, it sets Status to `Applied` and adds the date and site to Notes.

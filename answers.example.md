@@ -5,6 +5,13 @@
 - Spreadsheet ID: `<your-google-sheet-id>`
   (https://docs.google.com/spreadsheets/d/<your-google-sheet-id>/edit)
 - Tab name: **<tab name, e.g. Internships>**
+- Header names (optional; leave out any that the skill can match on its own):
+  - Company: `<header>`
+  - Role: `<header>`
+  - Application link: `<header, e.g. Apply Link>`
+  - Status: `<header>` (not-applied value: `<e.g. Not applied>`)
+  - Notes: `<header>`
+  - Degree requirement: `<header, e.g. Adv. Degree>`
 - Tab sheetId (for row deletion): `<numeric sheetId of the tab>`
 - Resume: `<absolute path to your resume PDF>`
 - Transcript: the most recent `Unofficial*Transcript*.pdf` in `<folder>` (check with `ls -t`).
