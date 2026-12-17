@@ -1,6 +1,6 @@
 # AutoApplier
 
-A [Claude Code](https://claude.com/claude-code) skill that applies to internships listed in a Google Sheet. You give it row numbers, and for each row it opens the job's Simplify link in Chrome, fills in and submits the application using your resume and saved answers, then records the result in the sheet.
+A [Claude Code](https://claude.com/claude-code) skill that applies to internships listed in a Google Sheet. You give it row numbers, and for each row it opens the job's application link on the company's website in Chrome, fills in and submits the application using your resume and saved answers, then records the result in the sheet.
 
 ```
 /ia 42
@@ -13,12 +13,13 @@ A [Claude Code](https://claude.com/claude-code) skill that applies to internship
 - Claude Code with these connected:
   - **Google Sheets** (to read the rows and write back Status and Notes)
   - **Claude in Chrome** (to fill in the applications)
-- The [Simplify](https://simplify.jobs) Chrome extension, signed in
 - A Google Sheet with a tab named **Internships** and these columns:
 
   | A | B | C | D | E | F | G | H | I | J | K |
   |---|---|---|---|---|---|---|---|---|---|---|
-  | Company | Role | Category | Location | Apply Link | Age | FAANG+ | Adv. Degree | Simplify Link | Status | Notes |
+  | Company | Role | Category | Location | Apply Link | Age | FAANG+ | Adv. Degree | *(not used)* | Status | Notes |
+
+  Apply Link (E) is the job's application page on the company's website.
 
   Status (J) should be a dropdown with these values: Not applied, Applied, Answered, Ignored, Interview, Offer, Accepted, Declined, Rejected.
 
@@ -46,9 +47,9 @@ Run `/ia <rows>` in Claude Code. Rows can be one number (`42`), a range (`40-45`
 For each row, the skill:
 
 1. **Skips the row** if its Status isn't "Not applied", if it's marked Duplicate or Inactive, or if the posting needs an advanced degree (it asks you first).
-2. **Opens the Simplify link.** If Simplify shows you've already applied, it doesn't apply again.
+2. **Opens the company's application link** (column E). If the site shows you've already applied, it doesn't apply again. A row with no link is skipped.
 3. **Checks the posting.** A closed posting is marked `Inactive` in Notes. One you aren't eligible for is set to `Ignored`, with the reason.
-4. **Applies.** It runs Simplify autofill, corrects any field that conflicts with your resume or `answers.md`, uploads your resume, and submits.
+4. **Applies.** It fills in the form from your resume and `answers.md`, uploads your resume, checks for errors, and submits.
 5. **Records the result.** Only after the submission is confirmed, it sets Status to `Applied` and adds the date and site to Notes.
 
 At the end it reports a table showing what happened to each row.
@@ -58,7 +59,8 @@ At the end it reports a table showing what happened to each row.
 Some steps need you, so the skill pauses and asks:
 
 - required questions that `answers.md` doesn't cover, such as essays or referrals
+- creating an account or signing in on the company's site
 - passwords, email or SMS verification codes, and CAPTCHAs
 - payments of any kind
 
-It never types a password. When a site needs an account, it lets Simplify create one. It also never claims skills or experience that aren't on your resume.
+It never types a password, and it never claims skills or experience that aren't on your resume.

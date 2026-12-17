@@ -24,15 +24,15 @@
 - Citizenship / immigration status, if the form asks for it: **<answer>**
 - Salary expectation: **<e.g. $20+/hr>**. If the field can't take that (for example it needs a single number or an annual figure), enter **<number>**.
 - GPA: **<GPA>** (if the field only takes fewer decimals, round)
-- Field of study / major: **<major>** if offered; otherwise **<closest alternative>**. Fix whatever Simplify picks.
+- Field of study / major: **<major>** if offered; otherwise **<closest alternative>**. Fix whatever the form picks.
 - Willing to submit to a drug test / background check if offered a job: **<Yes/No>**
 - Willing to relocate: **<Yes/No>**
 - Ever convicted of a felony (not expunged) / criminal convictions: **<Yes/No>**
 - Military service: **<Yes/No>**
 - Subject of any employer investigation for misconduct or harassment: **<Yes/No>**
 - Can commit to a three-month internship term (including a mid-May start): **<Yes/No>**
-- Start date / availability: **<MM/DD/YYYY>** (use the form's format). Overwrite any date Simplify autofills.
-- How did you hear about this opportunity: **Simplify** if it's an option; otherwise **<fallback, e.g. LinkedIn>**. Overwrite whatever Simplify autofills.
+- Start date / availability: **<MM/DD/YYYY>** (use the form's format). Overwrite any date the form prefills.
+- How did you hear about this opportunity: **<first choice>** if it's an option; otherwise **<fallback, e.g. LinkedIn>**. Overwrite whatever the form prefills.
 - From the resume: high school diploma **<Yes/No>**; currently enrolled college student **<Yes/No>**; 18 or older **<Yes/No>**. If a form asks whether salary expectations align with a posted range: **<answer>**.
 - Conflict-of-interest questions (for example: worked for or awarded work to the company, public agency ties, relatives at the company, other jobs or board roles, restrictions from a former employer, selection committees): **<Yes/No>**
 

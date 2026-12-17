@@ -1,6 +1,6 @@
 ---
 name: ia
-description: Apply to the internships in given rows of the user's internship spreadsheet, using the Simplify link and the user's resume, then record each result in the sheet. Invoked as /ia <rows>, where rows is a row number, a range like 40-45, or a comma list like 40,42,50-52.
+description: Apply to the internships in given rows of the user's internship spreadsheet, using the company's application link and the user's resume, then record each result in the sheet. Invoked as /ia <rows>, where rows is a row number, a range like 40-45, or a comma list like 40,42,50-52.
 argument-hint: "<row | start-end | list, e.g. 40-45,50>"
 disable-model-invocation: true
 ---
@@ -32,7 +32,7 @@ Accept a single row (`42`), an inclusive range (`40-45`, also `40 to 45` or `40.
 ## Fixed inputs
 
 - Spreadsheet: the Google Sheet ID from answers.md, tab **Internships**.
-  Columns: A Company, B Role, C Category, D Location, E Apply Link, F Age, G FAANG+, H Adv. Degree, I Simplify Link, J Status, K Notes.
+  Columns: A Company, B Role, C Category, D Location, E Apply Link, F Age, G FAANG+, H Adv. Degree, I (not used), J Status, K Notes.
   Status (J) is a dropdown: Not applied, Applied, Answered, Ignored, Interview, Offer, Accepted, Declined, Rejected. Never write any other value in J.
 - Resume: the path from answers.md. Read it before filling the form, for education, experience and skills.
 - Transcript (when a form asks for an unofficial transcript): as described in answers.md.
@@ -47,24 +47,25 @@ Accept a single row (`42`), an inclusive range (`40-45`, also `40 to 45` or `40.
    - Notes say "Duplicate" or "Inactive".
    - Adv. Degree is "Yes", or the posting requires a degree level the user doesn't have (see eligibility notes in answers.md). Ask whether to apply anyway (batched with the other up-front questions; if this only shows up on the posting, ask then).
 
-2. **Open the Simplify link** (column I) in a new tab with Claude in Chrome. Load the chrome browser tools in one ToolSearch call first.
-   - If Simplify already shows this job as **Applied**, do not apply again. Note it for the final report, where you ask whether to mark those rows Applied, and move on.
+2. **Open the company's application link** (Apply Link, column E) in a new tab with Claude in Chrome. Load the chrome browser tools in one ToolSearch call first.
+   - If column E is empty, skip the row and note it for the final report.
+   - If the company's site already shows that the user has applied to this job, do not apply again. Note it for the final report, where you ask whether to mark those rows Applied, and move on.
 
-3. **Check whether the job is active.** It is inactive if Simplify or the company's application page says it is closed, no longer available, not found, or no longer accepting applications.
+3. **Check whether the job is active.** It is inactive if the company's application page says it is closed, no longer available, not found, or no longer accepting applications.
    - If inactive: set Notes (K) to `Inactive`, adding it after any existing note with "; ". Leave Status unchanged. Close the tab and move to the next row.
 
    - **Ineligible** (per the eligibility notes in answers.md, for example a citizenship or clearance requirement the user doesn't meet): don't apply. Set Status (J) to `Ignored` and Notes (K) to `Ignored <MM/DD/YYYY>; <reason>`, keeping any existing note after "; ". Close the tab and move to the next row.
 
-4. **Apply.** Follow the Simplify page's apply button to the company's application, or use the Apply Link (column E).
-   - Use Simplify's "Autofill This Page" first if it's offered, then check every field it filled and correct anything that conflicts with answers.md or the resume.
+4. **Apply** on the company's application page.
+   - Fill in every field from the resume and answers.md. If the page offers to fill fields by parsing the uploaded resume, check every field it filled and correct anything that conflicts with answers.md or the resume.
    - Upload the resume PDF when there's a resume upload.
-   - Enter only what is true from the resume and answers.md. Never add skills, experience, certifications or coursework that aren't on the resume, even if Simplify suggests them.
+   - Enter only what is true from the resume and answers.md. Never add skills, experience, certifications or coursework that aren't on the resume, even if the site suggests them.
    - Leave optional marketing / newsletter / talent-community opt-ins unchecked.
    - **Stop and ask the user, in one batched question, for any required answer not covered by answers.md**, for example transcripts, referral, travel, essay or short-answer questions. Don't guess these.
-   - **Accounts:** when a site needs an account to apply (e.g. Workday), use Simplify's "Create Account & Autofill" (or equivalent) so Simplify creates the account and its password. Never type a password yourself. If the site then asks the user to verify their email, wait for them to click the link, then use Simplify's "Sign In & Autofill" (it supplies the saved password).
+   - **Accounts:** when a site needs an account to apply (e.g. Workday), ask the user to create the account or sign in in that tab, and wait. Never type a password yourself. If the site asks the user to verify their email, wait for them to click the link and sign in, then continue the application.
    - **"Verify you are human" questions** (count letters, simple puzzles) count as CAPTCHAs: never answer or touch them; ask the user to set them in the tab.
    - **WOTC / tax-credit questionnaire required** (e.g. a Workday "Take Assessment" step that sends you to an external Work Opportunity Tax Credit site and blocks the application until it's done): don't fill it and don't submit. Abandon the application, re-read the row to confirm it is the right company and role, then delete that row from the Internships tab (Sheets `deleteDimension` on the tab sheetId from answers.md). Rows below shift up by one: re-map the remaining row numbers before continuing, and list the deleted row in the final report.
-   - **Hand these to the user and wait:** an account Simplify can't create, any password you'd have to type, email or SMS verification codes, CAPTCHAs, and payments of any kind.
+   - **Hand these to the user and wait:** creating an account or signing in, any password you'd have to type, email or SMS verification codes, CAPTCHAs, and payments of any kind.
    - Before clicking the final Submit, check that the form shows no errors. Then submit.
 
 5. **Confirm and record.** After submitting, check for a confirmation message or an application status page. Only if submission is confirmed:
@@ -76,4 +77,4 @@ Accept a single row (`42`), an inclusive range (`40-45`, also `40 to 45` or `40.
 
 ## Final report
 
-After the last row, report once, as a short table: row, company, role, result (Applied / Skipped: reason / Inactive / Already applied on Simplify / Not confirmed), and what changed in the sheet. Below it, list any answers you used beyond those in answers.md, and any open questions (such as whether to mark already-applied rows as Applied).
+After the last row, report once, as a short table: row, company, role, result (Applied / Skipped: reason / Inactive / Already applied / No apply link / Not confirmed), and what changed in the sheet. Below it, list any answers you used beyond those in answers.md, and any open questions (such as whether to mark already-applied rows as Applied).
