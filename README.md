@@ -45,9 +45,9 @@ Run `/ia <rows>` in Claude Code. Rows can be one number (`42`), a range (`40-45`
 
 For each row, the skill:
 
-1. **Skips the row** if its Status isn't "Not applied", if it's marked Duplicate or Inactive, or if the posting needs an advanced degree (it asks you first).
+1. **Skips the row** if its Status isn't "Not applied", if it's marked Duplicate or Inactive, or if a requirement of the job conflicts with your answers (academic level, work authorization and so on). It marks those `Ignored` with the reason and moves on without asking.
 2. **Opens the job's application link** on the company's website. If the site shows you've already applied, it doesn't apply again. A row with no link is skipped.
-3. **Checks the posting.** A closed posting is marked `Inactive` in Notes. One you aren't eligible for is set to `Ignored`, with the reason.
+3. **Checks the posting.** A closed posting is marked `Inactive` in Notes. One whose requirements conflict with your answers is set to `Ignored`, with the reason.
 4. **Applies.** It fills in the form from your resume and `answers.md`, uploads your resume, checks for errors, and submits.
 5. **Records the result.** Only after the submission is confirmed, it sets Status to `Applied` and adds the date and site to Notes.
 

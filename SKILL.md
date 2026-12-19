@@ -23,7 +23,7 @@ Accept a single row (`42`), an inclusive range (`40-45`, also `40 to 45` or `40.
 ## Running over several rows
 
 - Read the resume once. Read the header row (row 1) of the tab and find the fields listed under "Spreadsheet" below. Then read all the requested rows in one Sheets call (from the first to the last requested row, every used column, then keep only the requested rows).
-- Before applying, show the user a short list of the rows: row, company, role, status, and whether it will be skipped (and why) per step 1. Then go on without waiting for confirmation, unless a row needs a decision (for example, the advanced-degree question); collect those decisions in one question up front.
+- Before applying, show the user a short list of the rows: row, company, role, status, and whether it will be skipped (and why) per step 1. Then go on without waiting for confirmation, unless a row needs a decision; collect those decisions in one question up front. A row whose requirements conflict with answers.md never needs a decision: skip it without asking (step 1).
 - Process the rows one at a time, in order, running Steps 2–6 for each. A row that stops (skipped, inactive, already applied, failed submission) never stops the run: record what happened and move to the next row.
 - When a row needs the user mid-application (a required question not covered by answers.md, an account password, a verification code, a CAPTCHA), ask and wait, then continue that row and the rest of the run.
 - Write each row's sheet update as soon as that row is done, not at the end, so a long run that is interrupted still records its progress.
@@ -50,7 +50,7 @@ Accept a single row (`42`), an inclusive range (`40-45`, also `40 to 45` or `40.
 1. **Check the row** (already read above). Skip it, without applying, if any of these is true:
    - Status is anything other than "Not applied".
    - Notes say "Duplicate" or "Inactive".
-   - The degree-requirement field says an advanced degree is required, or the posting requires a degree level the user doesn't have (see eligibility notes in answers.md). Ask whether to apply anyway (batched with the other up-front questions; if this only shows up on the posting, ask then).
+   - The job's requirements conflict with answers.md, for example an academic level the user doesn't have (the degree-requirement field or the posting asks for a degree beyond the user's), work authorization or sponsorship, citizenship, clearance, residency, a specific school or program, or class standing. Don't ask the user: set Status to `Ignored` and Notes to `Ignored <MM/DD/YYYY>; <reason>`, keeping any existing note after "; ", and move to the next row right away. If answers.md says to apply anyway in a given case (for example a graduation-window rule), that is not a conflict: apply as normal.
 
 2. **Open the company's application link** in a new tab with Claude in Chrome. Load the chrome browser tools in one ToolSearch call first.
    - If the row has no application link, skip it and note it for the final report.
@@ -59,7 +59,7 @@ Accept a single row (`42`), an inclusive range (`40-45`, also `40 to 45` or `40.
 3. **Check whether the job is active.** It is inactive if the company's application page says it is closed, no longer available, not found, or no longer accepting applications.
    - If inactive: set Notes to `Inactive`, adding it after any existing note with "; ". Leave Status unchanged. Close the tab and move to the next row.
 
-   - **Ineligible** (per the eligibility notes in answers.md, for example a citizenship or clearance requirement the user doesn't meet): don't apply. Set Status to `Ignored` and Notes to `Ignored <MM/DD/YYYY>; <reason>`, keeping any existing note after "; ". Close the tab and move to the next row.
+   - **A requirement on the posting conflicts with answers.md** (the same check as in step 1, for requirements that only show up on the posting): don't ask and don't apply. Set Status to `Ignored` and Notes to `Ignored <MM/DD/YYYY>; <reason>`, keeping any existing note after "; ". Close the tab and move to the next row right away.
 
 4. **Apply** on the company's application page.
    - Fill in every field from the resume and answers.md. If the page offers to fill fields by parsing the uploaded resume, check every field it filled and correct anything that conflicts with answers.md or the resume.

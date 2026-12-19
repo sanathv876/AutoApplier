@@ -45,5 +45,5 @@
 
 ## Eligibility notes
 
-- <e.g. undergraduate: postings that require a master's/PhD need the user's go-ahead>
+- <e.g. undergraduate: postings that require a master's or PhD are ineligible>
 - <e.g. work-authorization limits: postings that require US citizenship are ineligible>
