@@ -89,7 +89,7 @@ Keep any existing note: put it after the new text for `Ignored`, and before the 
 |---|---|
 | `APPLIED` (confirmation seen) | Status `Applied`; Notes `Applied <MM/DD/YYYY> via <site>`, plus any requisition ID or status shown |
 | `INELIGIBLE` | Status `Ignored`; Notes `Ignored <MM/DD/YYYY>; <reason>` |
-| `INACTIVE` | Notes `Inactive`; Status unchanged |
+| `INACTIVE` | Status `Ignored`; Notes `Ignored <MM/DD/YYYY>; Inactive` |
 | `ALREADY_APPLIED` | None. In the final report, ask whether to mark these rows Applied |
 | `WOTC_REQUIRED` | Delete the row, but only at the very end (below) |
 | `NOT_CONFIRMED` or `FAILED` | None. Report what the worker saw |
