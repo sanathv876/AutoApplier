@@ -1,11 +1,12 @@
 # AutoApplier
 
-A [Claude Code](https://claude.com/claude-code) skill that applies to internships listed in a Google Sheet. You give it row numbers, and for each row it opens the job's application link on the company's website in Chrome, fills in and submits the application using your resume and saved answers, then records the result in the sheet.
+A [Claude Code](https://claude.com/claude-code) skill that applies to internships listed in a Google Sheet. You give it row numbers, and for each row it opens the job's application link on the company's website in Chrome, fills in and submits the application using your resume and saved answers, then records the result in the sheet. Given several rows, it works on a few applications at once, each in its own Chrome tab.
 
 ```
 /ia 42
 /ia 40-45
 /ia 40,42,50-52
+/ia 40-60 x5
 ```
 
 ## Requirements
@@ -43,6 +44,8 @@ A [Claude Code](https://claude.com/claude-code) skill that applies to internship
 
 Run `/ia <rows>` in Claude Code. Rows can be one number (`42`), a range (`40-45`), or a list (`40,42,50-52`). Row 1 is the header row.
 
+Add `xN` to set how many applications run at once: 3 by default, 5 at most, and `x1` for one at a time. Each one runs in its own subagent, so higher numbers use up your Claude usage faster. Two jobs at the same company never run at the same time.
+
 For each row, the skill:
 
 1. **Skips the row** if its Status isn't "Not applied", if it's marked Duplicate or Inactive, or if a requirement of the job conflicts with your answers (academic level, work authorization and so on). It marks those `Ignored` with the reason and moves on without asking.
@@ -55,7 +58,7 @@ At the end it reports a table showing what happened to each row.
 
 ### When it stops for you
 
-Some steps need you, so the skill pauses and asks:
+Some steps need you. That application waits in its open tab while the others carry on. The skill tells you about sign-ins, codes and CAPTCHAs right away, and saves unanswered questions for one batch at the end:
 
 - required questions that `answers.md` doesn't cover, such as essays or referrals
 - creating an account or signing in on the company's site
